@@ -187,7 +187,7 @@ export default function Login() {
         </div>
 
         {/* Kartu / Area Formulir */}
-        <div className="w-full max-w-[480px] mx-auto my-auto py-4 lg:py-6">
+        <div className="w-full max-w-120 mx-auto my-auto py-4 lg:py-6">
           <div className="space-y-1.5">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
               Selamat Datang Kembali
