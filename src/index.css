@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2E7D32;
+  --color-primary-dark: #1B5E20;
+  --color-primary-soft: #E8F5E9;
+  --color-ivory: #FFFFF0;
+  --color-accent: #F5A623;
+  --color-accent-soft: #FEF3C7;
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    overflow-x: clip;
+  }
+
+  @media (max-width: 1440px), (max-height: 760px) {
+    html {
+      font-size: 14.5px;
+    }
+  }
+
+  @media (max-width: 1280px), (max-height: 660px) {
+    html {
+      font-size: 13.5px;
+    }
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-ivory);
+    color: #1F2937;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@utility container-fit {
+  width: min(92%, 1360px);
+  margin-inline: auto;
+}
