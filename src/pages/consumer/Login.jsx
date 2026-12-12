@@ -230,7 +230,7 @@ export default function Login() {
                         : 'bg-gray-200/75 text-gray-600',
                     ].join(' ')}
                   >
-                    <OptionIcon className="w-4 h-4 stroke-[2]" />
+                    <OptionIcon className="w-4 h-4 stroke-2" />
                   </span>
                   <span className="min-w-0">
                     <span

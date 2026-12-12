@@ -517,8 +517,8 @@ export default function SurplusPage() {
                       className={[
                         'flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border text-sm transition-colors cursor-pointer',
                         isChecked
-                          ? 'border-[#2E7D32] bg-[#E8F5E9]/70 text-[#2E7D32] font-medium'
-                          : 'border-emerald-900/12 bg-ivory/50 text-gray-700 hover:border-[#2E7D32]/50',
+                          ? 'border-primary bg-primary-light/70 text-primary font-medium'
+                          : 'border-emerald-900/12 bg-ivory/50 text-gray-700 hover:border-primary/50',
                       ].join(' ')}
                     >
                       <span className="flex items-center gap-2.5">
@@ -526,7 +526,7 @@ export default function SurplusPage() {
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => toggleCategory(cat.name)}
-                          className="w-4 h-4 rounded accent-[#2E7D32] cursor-pointer"
+                          className="w-4 h-4 rounded accent-primary cursor-pointer"
                         />
                         <span>{cat.name}</span>
                       </span>
@@ -534,7 +534,7 @@ export default function SurplusPage() {
                         className={[
                           'px-2 py-0.5 rounded-full text-xs font-semibold',
                           isChecked
-                            ? 'bg-[#2E7D32] text-white'
+                            ? 'bg-primary text-white'
                             : 'bg-emerald-900/8 text-gray-600',
                         ].join(' ')}
                       >
@@ -560,8 +560,8 @@ export default function SurplusPage() {
                       className={[
                         'flex items-center gap-2.5 px-3 py-2 rounded-xl border text-sm transition-colors cursor-pointer',
                         isSelected
-                          ? 'border-[#2E7D32] bg-[#E8F5E9]/70 text-[#2E7D32] font-medium'
-                          : 'border-emerald-900/12 bg-ivory/50 text-gray-700 hover:border-[#2E7D32]/50',
+                          ? 'border-primary bg-primary-light/70 text-primary font-medium'
+                          : 'border-emerald-900/12 bg-ivory/50 text-gray-700 hover:border-primary/50',
                       ].join(' ')}
                     >
                       <input
@@ -570,7 +570,7 @@ export default function SurplusPage() {
                         value={option.value}
                         checked={isSelected}
                         onChange={(e) => setSelectedDistance(e.target.value)}
-                        className="w-4 h-4 accent-[#2E7D32] cursor-pointer"
+                        className="w-4 h-4 accent-primary cursor-pointer"
                       />
                       <span>{option.label}</span>
                     </label>
@@ -588,7 +588,7 @@ export default function SurplusPage() {
                 >
                   Batas Harga
                 </label>
-                <span className="px-2.5 py-0.5 rounded-md bg-[#E8F5E9] text-[#2E7D32] text-xs font-bold">
+                <span className="px-2.5 py-0.5 rounded-md bg-primary-light text-primary text-xs font-bold">
                   ≤ {formatRupiah(maxPrice)}
                 </span>
               </div>
@@ -601,7 +601,7 @@ export default function SurplusPage() {
                 step={1000}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
-                className="w-full h-2 rounded-lg accent-[#2E7D32] cursor-pointer"
+                className="w-full h-2 rounded-lg accent-primary cursor-pointer"
               />
 
               <div className="flex items-center justify-between text-xs text-gray-500">
@@ -635,8 +635,8 @@ export default function SurplusPage() {
                       className={[
                         'py-1.5 px-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer',
                         active
-                          ? 'bg-[#2E7D32] border-[#2E7D32] text-white shadow-xs'
-                          : 'bg-ivory/60 border-emerald-900/12 text-gray-700 hover:border-[#2E7D32]/50',
+                          ? 'bg-primary border-primary text-white shadow-xs'
+                          : 'bg-ivory/60 border-emerald-900/12 text-gray-700 hover:border-primary/50',
                       ].join(' ')}
                     >
                       {tab.label}
@@ -653,8 +653,8 @@ export default function SurplusPage() {
                 className={[
                   'w-full px-3 py-2.5 rounded-lg border text-sm transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/30',
                   selectedPickup !== 'all'
-                    ? 'border-[#2E7D32] bg-[#E8F5E9]/70 text-[#2E7D32] font-semibold'
-                    : 'border-emerald-900/15 bg-white text-gray-700 hover:border-[#2E7D32]/50',
+                    ? 'border-primary bg-primary-light/70 text-primary font-semibold'
+                    : 'border-emerald-900/15 bg-white text-gray-700 hover:border-primary/50',
                 ].join(' ')}
               >
                 {PICKUP_OPTIONS.map((opt) => (
@@ -707,8 +707,8 @@ export default function SurplusPage() {
                   className={[
                     'px-3 py-1.5 rounded-lg border text-xs sm:text-sm transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2E7D32]/30',
                     sortBy !== 'recommended'
-                      ? 'border-[#2E7D32] bg-[#E8F5E9]/70 text-[#2E7D32] font-semibold'
-                      : 'border-emerald-900/15 bg-ivory/60 text-gray-700 hover:border-[#2E7D32]/50',
+                      ? 'border-primary bg-primary-light/70 text-primary font-semibold'
+                      : 'border-emerald-900/15 bg-ivory/60 text-gray-700 hover:border-primary/50',
                   ].join(' ')}
                 >
                   {SORT_OPTIONS.map((opt) => (
@@ -890,18 +890,18 @@ export default function SurplusPage() {
                 </div>
 
                 {/* Kotak Tiket Kode Pengambilan FS-XXXX */}
-                <div className="bg-ivory border-2 border-dashed border-[#2E7D32] rounded-2xl p-5 sm:p-6 text-center space-y-3">
+                <div className="bg-ivory border-2 border-dashed border-primary rounded-2xl p-5 sm:p-6 text-center space-y-3">
                   <span className="text-xs font-semibold uppercase tracking-widest text-gray-500 block">
                     Kode Pengambilan Pesanan
                   </span>
-                  <p className="font-heading text-3xl sm:text-4xl font-bold tracking-wider text-[#2E7D32]">
+                  <p className="font-heading text-3xl sm:text-4xl font-bold tracking-wider text-primary">
                     {orderReceipt.pickupCode}
                   </p>
                   <div className="flex justify-center">
                     <button
                       type="button"
                       onClick={() => handleCopyCode(orderReceipt.pickupCode)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-[#2E7D32]/30 text-xs font-semibold text-[#2E7D32] hover:bg-primary-soft transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-primary/30 text-xs font-semibold text-primary hover:bg-primary-soft transition-colors cursor-pointer"
                     >
                       {copiedCode ? (
                         <>

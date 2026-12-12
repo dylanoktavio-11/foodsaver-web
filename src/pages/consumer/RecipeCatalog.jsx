@@ -843,7 +843,7 @@ export default function RecipeCatalog() {
                               type="checkbox"
                               checked={isChecked}
                               onChange={() => toggleIngredientChecklist(detail)}
-                              className="mt-0.5 w-4 h-4 rounded accent-[#2E7D32] cursor-pointer shrink-0"
+                              className="mt-0.5 w-4 h-4 rounded accent-primary cursor-pointer shrink-0"
                             />
                             <span
                               className={[

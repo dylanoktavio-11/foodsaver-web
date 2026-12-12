@@ -775,7 +775,7 @@ export default function PartnerSurplus() {
                 variant="danger"
                 size="md"
                 onClick={handleConfirmDelete}
-                className="!bg-red-600 !text-white !border-red-600 hover:!bg-red-700 active:!bg-red-800"
+                className="bg-red-600! text-white! border-red-600! hover:bg-red-700! active:bg-red-800!"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>Ya, Hapus Paket</span>

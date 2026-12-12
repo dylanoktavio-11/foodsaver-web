@@ -606,7 +606,7 @@ const surplusLink = (area: string) => area.trim() ? `#surplus?${new URLSearchPar
 const detailLink = (id: string) => `#detail-makanan?${new URLSearchParams({ id })}`
 const recipeDetailLink = (id: string) => `#detail-resep?${new URLSearchParams({ id })}`
 const normalizeArea = (value: string) => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
-const catalogFocus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1b5e20]'
+const catalogFocus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-dark'
 
 function ConsumerCatalog({ recipePage, area }: { recipePage: boolean; area: string }) {
   const [selected, setSelected] = useState<string[]>([])
@@ -617,7 +617,7 @@ function ConsumerCatalog({ recipePage, area }: { recipePage: boolean; area: stri
   const count = recipePage ? matchingRecipes.length : offers.length
 
   return <main id="catalog-main" tabIndex={-1}>
-    <section className="bg-[#e8f5e9]">
+    <section className="bg-primary-light">
       <div className="mx-auto max-w-[1240px] px-6 py-12 md:py-16">
         <span className="kicker">{recipePage ? 'MASAK TANPA SISA' : 'BELANJA LEBIH HEMAT'} · DATA CONTOH</span>
         <h1 className="text-4xl font-bold md:text-5xl">{recipePage ? 'Katalog Resep' : 'Surplus Makanan'}</h1>
@@ -640,34 +640,34 @@ function ConsumerCatalog({ recipePage, area }: { recipePage: boolean; area: stri
         <h2 className="break-all text-xl font-bold" aria-live="polite">{count} {recipePage ? 'resep' : 'paket surplus'}{!recipePage && area ? ` · ${area}` : ''}</h2>
         {!recipePage && area && <a className={`button button-ghost min-h-11 ${catalogFocus}`} href="#surplus">Semua wilayah</a>}
       </div>
-      {!count && <div className="rounded-xl bg-[#e8f5e9] p-6"><p>{recipePage ? 'Belum ada resep yang memakai semua bahan pilihanmu. Coba kurangi bahan yang dipilih.' : 'Belum ada paket contoh di wilayah ini. Coba kota atau kecamatan lain, atau lihat semua wilayah.'}</p></div>}
+      {!count && <div className="rounded-xl bg-primary-light p-6"><p>{recipePage ? 'Belum ada resep yang memakai semua bahan pilihanmu. Coba kurangi bahan yang dipilih.' : 'Belum ada paket contoh di wilayah ini. Coba kota atau kecamatan lain, atau lihat semua wilayah.'}</p></div>}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {recipePage ? matchingRecipes.map((recipe) => <article key={recipe.id} className="deal-card">
           <a className={`block h-full text-inherit no-underline ${catalogFocus}`} href={recipeDetailLink(recipe.id)} aria-label={`Lihat resep ${recipe.title}`}>
-            <div className="flex h-28 items-center justify-between bg-[#e8f5e9] px-6 text-[#1b5e20]"><Icon name="leaf" size={44} /><span className="flex items-center gap-2 text-sm font-semibold"><Icon name="clock" size={16} /> {recipe.time} menit</span></div>
+            <div className="flex h-28 items-center justify-between bg-primary-light px-6 text-primary-dark"><Icon name="leaf" size={44} /><span className="flex items-center gap-2 text-sm font-semibold"><Icon name="clock" size={16} /> {recipe.time} menit</span></div>
             <div className="p-5"><h3 className="text-lg font-bold">{recipe.title}</h3>
               <p className="mt-2 text-sm text-[#475149]">{recipe.ingredients.slice(0, 4).map(([name]) => name).join(' · ')}</p>
               <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#e4e9e4] pt-3 text-sm">
                 <span className="text-[#68716a]">{recipe.servings} porsi · {recipe.difficulty}</span>
-                <strong className="flex items-center gap-1 text-[#1b5e20]">Lihat resep <Icon name="arrow" size={15} /></strong>
+                <strong className="flex items-center gap-1 text-primary-dark">Lihat resep <Icon name="arrow" size={15} /></strong>
               </div>
             </div>
           </a>
         </article>) : offers.map((deal) => <article key={deal.id} className="deal-card">
           <a className={`block h-full text-inherit no-underline ${catalogFocus}`} href={detailLink(deal.id)} aria-label={`Lihat detail ${deal.title} dari ${deal.shop}`}>
-            <div className="deal-image grid place-items-center bg-[#e8f5e9] text-[#1b5e20]">
+            <div className="deal-image grid place-items-center bg-primary-light text-primary-dark">
               <Icon name="bag" size={42} />
               <img className="absolute inset-0" src={deal.image} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true; event.currentTarget.style.display = 'none' }} />
-              <span className="discount-badge !text-xs">{deal.discount}</span>
+              <span className="discount-badge text-xs!">{deal.discount}</span>
             </div>
             <div className="p-5">
-              <p className="text-sm font-semibold text-[#1b5e20]">{deal.shop}</p>
+              <p className="text-sm font-semibold text-primary-dark">{deal.shop}</p>
               <h3 className="my-2 text-lg font-bold">{deal.title}</h3>
               <p className="flex items-center gap-2 text-sm text-[#475149]"><Icon name="location" size={16} /> {deal.area}</p>
-              <div className="mt-3 flex flex-wrap items-baseline gap-2"><strong className="text-lg text-[#1b5e20]">{deal.price}</strong><s className="text-sm text-[#475149]">{deal.old}</s></div>
+              <div className="mt-3 flex flex-wrap items-baseline gap-2"><strong className="text-lg text-primary-dark">{deal.price}</strong><s className="text-sm text-[#475149]">{deal.old}</s></div>
               <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#e4e9e4] pt-3 text-sm">
                 <span className="flex items-center gap-2"><Icon name="clock" size={16} /> {deal.time}</span>
-                <strong className="flex items-center gap-1 text-[#1b5e20]">Detail <Icon name="arrow" size={15} /></strong>
+                <strong className="flex items-center gap-1 text-primary-dark">Detail <Icon name="arrow" size={15} /></strong>
               </div>
             </div>
           </a>
@@ -690,9 +690,9 @@ function RecipeDetail({ id }: { id: string }) {
   </main>
 
   return <main id="catalog-main" tabIndex={-1} className="bg-[#f7faf7]">
-    <section className="bg-[#e8f5e9]">
+    <section className="bg-primary-light">
       <div className="mx-auto max-w-[1240px] px-6 py-8 md:py-12">
-        <a className={`mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1b5e20] no-underline ${catalogFocus}`} href="#resep">
+        <a className={`mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary-dark no-underline ${catalogFocus}`} href="#resep">
           <span className="rotate-180"><Icon name="arrow" size={17} /></span> Kembali ke Katalog Resep
         </a>
         <div className="grid items-center gap-7 md:grid-cols-[1fr_auto]">
@@ -701,13 +701,13 @@ function RecipeDetail({ id }: { id: string }) {
             <h1 className="text-4xl font-bold md:text-5xl" style={{ maxWidth: '760px' }}>{recipe.title}</h1>
             <p className="max-w-2xl text-base leading-7 text-[#475149]">Ubah bahan sederhana yang tersedia di dapur menjadi hidangan lezat. Ikuti setiap langkah secara berurutan untuk hasil terbaik.</p>
           </div>
-          <div className="grid h-36 w-36 place-items-center rounded-full border-8 border-white bg-[#2e7d32] text-white shadow-[0_12px_30px_rgba(31,74,34,.16)]">
+          <div className="grid h-36 w-36 place-items-center rounded-full border-8 border-white bg-primary text-white shadow-[0_12px_30px_rgba(31,74,34,.16)]">
             <Icon name="leaf" size={54} />
           </div>
         </div>
         <div className="mt-7 grid max-w-2xl grid-cols-3 gap-3">
           {[{ icon: 'clock' as const, label: 'Durasi', value: `${recipe.time} menit` }, { icon: 'users' as const, label: 'Porsi', value: `${recipe.servings} porsi` }, { icon: 'check' as const, label: 'Tingkat', value: recipe.difficulty }].map((item) =>
-            <div className="rounded-xl bg-white p-4" key={item.label}><span className="text-[#2e7d32]"><Icon name={item.icon} size={19} /></span><small className="mt-2 block text-xs text-[#68716a]">{item.label}</small><strong className="mt-1 block text-sm">{item.value}</strong></div>
+            <div className="rounded-xl bg-white p-4" key={item.label}><span className="text-primary"><Icon name={item.icon} size={19} /></span><small className="mt-2 block text-xs text-[#68716a]">{item.label}</small><strong className="mt-1 block text-sm">{item.value}</strong></div>
           )}
         </div>
       </div>
@@ -717,14 +717,14 @@ function RecipeDetail({ id }: { id: string }) {
       <aside className="rounded-2xl border border-[#e4e9e4] bg-white p-6 lg:sticky lg:top-6">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div><span className="kicker">PERSIAPAN</span><h2 className="mt-1 text-2xl font-bold">Bahan-bahan</h2></div>
-          <span className="rounded-full bg-[#e8f5e9] px-3 py-1 text-xs font-bold text-[#1b5e20]">{checkedIngredients.length}/{recipe.ingredients.length}</span>
+          <span className="rounded-full bg-primary-light px-3 py-1 text-xs font-bold text-primary-dark">{checkedIngredients.length}/{recipe.ingredients.length}</span>
         </div>
         <ul className="grid gap-2">
           {recipe.ingredients.map(([name, quantity]) => {
             const checked = checkedIngredients.includes(name)
             return <li key={name}>
-              <label className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border p-3 transition-colors ${checked ? 'border-[#b8d6ba] bg-[#e8f5e9]' : 'border-[#e4e9e4] bg-white'}`}>
-                <input className="h-5 w-5 accent-[#2e7d32]" type="checkbox" checked={checked} onChange={() => setCheckedIngredients((current) => checked ? current.filter((item) => item !== name) : [...current, name])} />
+              <label className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border p-3 transition-colors ${checked ? 'border-[#b8d6ba] bg-primary-light' : 'border-[#e4e9e4] bg-white'}`}>
+                <input className="h-5 w-5 accent-primary" type="checkbox" checked={checked} onChange={() => setCheckedIngredients((current) => checked ? current.filter((item) => item !== name) : [...current, name])} />
                 <span className="flex-1 text-sm font-semibold">{name}</span><span className="text-sm text-[#68716a]">{quantity}</span>
               </label>
             </li>
@@ -743,14 +743,14 @@ function RecipeDetail({ id }: { id: string }) {
           {recipe.steps.map((step, index) => {
             const completed = completedSteps.includes(index)
             return <li className={`grid grid-cols-[auto_1fr] gap-4 rounded-xl border p-4 md:p-5 ${completed ? 'border-[#b8d6ba] bg-[#f2faf2]' : 'border-[#e4e9e4]'}`} key={step}>
-              <span className={`grid h-10 w-10 place-items-center rounded-full font-bold ${completed ? 'bg-[#2e7d32] text-white' : 'bg-[#e8f5e9] text-[#1b5e20]'}`}>{completed ? <Icon name="check" size={19} /> : index + 1}</span>
-              <div><p className={`leading-7 ${completed ? 'text-[#68716a] line-through' : 'text-[#212121]'}`}>{step}</p>
-                <button type="button" className={`mt-3 min-h-11 text-sm font-bold text-[#1b5e20] ${catalogFocus}`} onClick={() => setCompletedSteps((current) => completed ? current.filter((item) => item !== index) : [...current, index])}>{completed ? 'Tandai belum selesai' : 'Tandai selesai'}</button>
+              <span className={`grid h-10 w-10 place-items-center rounded-full font-bold ${completed ? 'bg-primary text-white' : 'bg-primary-light text-primary-dark'}`}>{completed ? <Icon name="check" size={19} /> : index + 1}</span>
+              <div><p className={`leading-7 ${completed ? 'text-[#68716a] line-through' : 'text-ink'}`}>{step}</p>
+                <button type="button" className={`mt-3 min-h-11 text-sm font-bold text-primary-dark ${catalogFocus}`} onClick={() => setCompletedSteps((current) => completed ? current.filter((item) => item !== index) : [...current, index])}>{completed ? 'Tandai belum selesai' : 'Tandai selesai'}</button>
               </div>
             </li>
           })}
         </ol>
-        {completedSteps.length === recipe.steps.length && <div className="mt-6 flex items-center gap-3 rounded-xl bg-[#e8f5e9] p-5 text-[#1b5e20]" role="status"><span className="grid h-10 w-10 place-items-center rounded-full bg-[#2e7d32] text-white"><Icon name="check" /></span><div><strong className="block">Masakanmu siap disajikan.</strong><p className="mt-1 text-sm">Terima kasih sudah mengolah bahan makanan tanpa sisa.</p></div></div>}
+        {completedSteps.length === recipe.steps.length && <div className="mt-6 flex items-center gap-3 rounded-xl bg-primary-light p-5 text-primary-dark" role="status"><span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-white"><Icon name="check" /></span><div><strong className="block">Masakanmu siap disajikan.</strong><p className="mt-1 text-sm">Terima kasih sudah mengolah bahan makanan tanpa sisa.</p></div></div>}
       </section>
     </div>
   </main>
@@ -770,12 +770,12 @@ function FoodDetail({ id }: { id: string }) {
 
   return <main id="catalog-main" tabIndex={-1} className="bg-[#f7faf7]">
     <div className="mx-auto max-w-[1240px] px-6 py-8 md:py-12">
-      <a className={`mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1b5e20] no-underline ${catalogFocus}`} href="#surplus">
+      <a className={`mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary-dark no-underline ${catalogFocus}`} href="#surplus">
         <span className="rotate-180"><Icon name="arrow" size={17} /></span> Kembali ke Surplus Makanan
       </a>
       <div className="grid items-start gap-8 lg:grid-cols-[1.12fr_.88fr]">
         <section className="overflow-hidden rounded-2xl border border-[#e4e9e4] bg-white">
-          <div className="relative grid aspect-[4/3] place-items-center bg-[#e8f5e9] text-[#1b5e20]">
+          <div className="relative grid aspect-4/3 place-items-center bg-primary-light text-primary-dark">
             <Icon name="bag" size={64} />
             <img className="absolute inset-0 h-full w-full object-cover" src={deal.image} alt={deal.title} onError={(event) => { event.currentTarget.hidden = true; event.currentTarget.style.display = 'none' }} />
             <span className="absolute left-5 top-5 rounded-md bg-[#ffd76b] px-3 py-2 text-xs font-bold text-[#5d3b00]">{deal.discount}</span>
@@ -786,22 +786,22 @@ function FoodDetail({ id }: { id: string }) {
               { icon: 'location' as const, label: 'Lokasi', value: deal.area },
               { icon: 'box' as const, label: 'Ketersediaan', value: `${deal.stock} paket tersisa` },
             ].map((item) => <div className="flex gap-3 rounded-xl bg-[#f7faf7] p-4" key={item.label}>
-              <span className="text-[#2e7d32]"><Icon name={item.icon} size={20} /></span>
+              <span className="text-primary"><Icon name={item.icon} size={20} /></span>
               <p><small className="block text-xs text-[#68716a]">{item.label}</small><strong className="mt-1 block text-sm">{item.value}</strong></p>
             </div>)}
           </div>
         </section>
 
         <aside className="rounded-2xl border border-[#e4e9e4] bg-white p-6 shadow-[0_12px_35px_rgba(31,74,34,.08)] md:p-8">
-          <p className="mb-2 flex items-center gap-2 text-sm font-bold text-[#2e7d32]"><Icon name="shop" size={18} /> {deal.shop}</p>
+          <p className="mb-2 flex items-center gap-2 text-sm font-bold text-primary"><Icon name="shop" size={18} /> {deal.shop}</p>
           <h1 className="text-3xl font-bold leading-tight md:text-4xl" style={{ margin: 0, maxWidth: 'none' }}>{deal.title}</h1>
-          <div className="my-5 flex items-baseline gap-3"><strong className="text-3xl text-[#1b5e20]">{deal.price}</strong><s className="text-base text-[#68716a]">{deal.old}</s><span className="rounded bg-[#fff3d4] px-2 py-1 text-xs font-bold text-[#855b08]">per paket</span></div>
+          <div className="my-5 flex items-baseline gap-3"><strong className="text-3xl text-primary-dark">{deal.price}</strong><s className="text-base text-[#68716a]">{deal.old}</s><span className="rounded bg-[#fff3d4] px-2 py-1 text-xs font-bold text-[#855b08]">per paket</span></div>
           <p className="text-base leading-7 text-[#475149]">{deal.description}</p>
 
           <section className="my-6 border-y border-[#e4e9e4] py-5">
             <h2 className="mb-3 text-lg font-bold">Perkiraan isi paket</h2>
             <ul className="grid gap-2 sm:grid-cols-2">
-              {deal.contents.map((item) => <li className="flex items-center gap-2 text-sm" key={item}><span className="grid h-5 w-5 place-items-center rounded-full bg-[#e8f5e9] text-[#1b5e20]"><Icon name="check" size={13} /></span>{item}</li>)}
+              {deal.contents.map((item) => <li className="flex items-center gap-2 text-sm" key={item}><span className="grid h-5 w-5 place-items-center rounded-full bg-primary-light text-primary-dark"><Icon name="check" size={13} /></span>{item}</li>)}
             </ul>
             <p className="mt-4 text-xs leading-5 text-[#68716a]">Isi dapat berubah mengikuti surplus harian. Tanyakan alergi atau kebutuhan khusus langsung kepada mitra sebelum mengambil pesanan.</p>
           </section>
@@ -809,13 +809,13 @@ function FoodDetail({ id }: { id: string }) {
           <div className="mb-4 flex items-center justify-between gap-4">
             <div><strong className="block text-sm">Jumlah paket</strong><small className="text-xs text-[#68716a]">Maksimal {Math.min(deal.stock, 4)} paket</small></div>
             <div className="flex items-center overflow-hidden rounded-lg border border-[#cfe0d0]">
-              <button className={`grid min-h-11 min-w-11 place-items-center text-xl text-[#1b5e20] ${catalogFocus}`} onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label="Kurangi jumlah">−</button>
+              <button className={`grid min-h-11 min-w-11 place-items-center text-xl text-primary-dark ${catalogFocus}`} onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label="Kurangi jumlah">−</button>
               <output className="min-w-10 text-center font-bold" aria-live="polite">{quantity}</output>
-              <button className={`grid min-h-11 min-w-11 place-items-center text-xl text-[#1b5e20] ${catalogFocus}`} onClick={() => setQuantity((value) => Math.min(Math.min(deal.stock, 4), value + 1))} aria-label="Tambah jumlah">+</button>
+              <button className={`grid min-h-11 min-w-11 place-items-center text-xl text-primary-dark ${catalogFocus}`} onClick={() => setQuantity((value) => Math.min(Math.min(deal.stock, 4), value + 1))} aria-label="Tambah jumlah">+</button>
             </div>
           </div>
           <button className={`button button-primary w-full ${catalogFocus}`} onClick={() => setMessage(`${quantity} paket ${deal.title} siap dilanjutkan ke proses pemesanan.`)}>Pesan {quantity} paket</button>
-          {message && <p className="mt-3 rounded-lg bg-[#e8f5e9] p-3 text-sm font-semibold text-[#1b5e20]" role="status">{message}</p>}
+          {message && <p className="mt-3 rounded-lg bg-primary-light p-3 text-sm font-semibold text-primary-dark" role="status">{message}</p>}
           <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-[#68716a]"><Icon name="clock" size={16} /> Pesanan harus diambil pada waktu yang tertera. Pembayaran dan konfirmasi pesanan belum terhubung karena aplikasi masih berupa frontend.</p>
         </aside>
       </div>

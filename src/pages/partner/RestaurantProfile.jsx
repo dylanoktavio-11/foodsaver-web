@@ -367,7 +367,7 @@ export default function RestaurantProfile() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/15 to-transparent"
+                  className="absolute inset-0 bg-linear-to-t from-black/50 via-black/15 to-transparent"
                 />
               </div>
             )}
@@ -738,13 +738,13 @@ export default function RestaurantProfile() {
               {coverPreview ? (
                 <div className="space-y-3">
                   {/* Pratinjau Aktif Foto Sampul */}
-                  <div className="relative rounded-xl overflow-hidden border border-emerald-900/12 aspect-[16/9] bg-gray-100 group">
+                  <div className="relative rounded-xl overflow-hidden border border-emerald-900/12 aspect-video bg-gray-100 group">
                     <img
                       src={coverPreview}
                       alt={`Pratinjau foto sampul ${formData.restaurantName}`}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent flex flex-col justify-end p-3.5 text-white">
+                    <div className="absolute inset-0 bg-linear-to-t from-black/65 via-black/15 to-transparent flex flex-col justify-end p-3.5 text-white">
                       <span className="text-[10px] font-semibold uppercase tracking-wider text-white/80">
                         Pratinjau Tampilan Konsumen
                       </span>

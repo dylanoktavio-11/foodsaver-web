@@ -27,7 +27,7 @@ export default function Footer() {
               className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg"
             >
               <span className="w-10 h-10 rounded-lg bg-white text-primary flex items-center justify-center shadow-xs">
-                <Leaf className="w-5 h-5 stroke-[2]" />
+                <Leaf className="w-5 h-5 stroke-2" />
               </span>
               <span className="font-heading text-xl font-bold tracking-tight text-white">
                 FoodSaver
