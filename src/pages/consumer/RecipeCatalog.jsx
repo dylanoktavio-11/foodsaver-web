@@ -248,11 +248,7 @@ export default function RecipeCatalog() {
               Katalog Resep
             </h1>
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-              Ketik bahan makanan yang tersisa di dapurmu lalu tekan{' '}
-              <kbd className="px-1.5 py-0.5 text-xs font-semibold bg-white border border-emerald-900/20 rounded text-gray-700">
-                Enter
-              </kbd>{' '}
-              untuk menambahkan chip bahan dan menemukan resep yang cocok.
+              Ketik bahan makanan yang tersisa di dapurmu untuk menambahkan bahan dan menemukan resep yang cocok.
             </p>
           </div>
 
