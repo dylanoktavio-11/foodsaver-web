@@ -456,8 +456,7 @@ export default function ForPartners() {
                   Cerita Mitra FoodSaver
                 </div>
                 <blockquote className="font-heading text-lg sm:text-xl font-semibold text-gray-900 leading-relaxed">
-                  “Sebelumnya kami selalu berat hati melihat sisa roti panggangan
-                  pagi yang tidak terjual saat jam tutup. Lewat FoodSaver, stok
+                  “Sebelumnya banyak makanan yang tidak terjual sebelum jam tutup. Lewat FoodSaver, stok
                   tersebut habis dipesan pelanggan sekitar dan menjadi pemasukan
                   tambahan setiap sore.”
                 </blockquote>
