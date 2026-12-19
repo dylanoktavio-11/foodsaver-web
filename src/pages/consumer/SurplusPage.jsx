@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Check,
   CheckCircle2,
   Clock,
   Copy,
   Leaf,
+  Lock,
+  LogIn,
   MapPin,
   Minus,
   Package,
@@ -18,6 +20,7 @@ import {
   Star,
   Store,
   Ticket,
+  UserPlus,
   X,
 } from 'lucide-react';
 import ProductCard from '../../components/ProductCard';
@@ -28,6 +31,7 @@ import {
   partnerProfile,
   surplusPackages,
 } from '../../data/mockData';
+import { useAuthUser } from '../../utils/auth';
 
 const MIN_PRICE = 15000;
 const MAX_PRICE = 35000;
@@ -67,9 +71,15 @@ function normalizeText(value) {
 }
 
 export default function SurplusPage() {
+  const navigate = useNavigate();
+  const authUser = useAuthUser();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialLocationParam = searchParams.get('lokasi') || '';
   const initialPackageParam = searchParams.get('paket') || '';
+  const initialQtyParam = Math.max(
+    1,
+    Math.min(4, Number(searchParams.get('qty')) || 1)
+  );
 
   // Data katalog lokal agar perubahan stok saat pemesanan langsung tercermin
   const [packages, setPackages] = useState(() =>
@@ -90,7 +100,7 @@ export default function SurplusPage() {
   const [selectedPackageId, setSelectedPackageId] = useState(
     initialPackageParam || null
   );
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(initialQtyParam);
   const [customerNote, setCustomerNote] = useState('');
   const [orderReceipt, setOrderReceipt] = useState(null);
   const [lastOrderBanner, setLastOrderBanner] = useState(null);
@@ -119,9 +129,10 @@ export default function SurplusPage() {
     setOrderReceipt(null);
     setCopiedCode(false);
 
-    if (searchParams.has('paket')) {
+    if (searchParams.has('paket') || searchParams.has('qty')) {
       const nextParams = new URLSearchParams(searchParams);
       nextParams.delete('paket');
+      nextParams.delete('qty');
       setSearchParams(nextParams, { replace: true });
     }
   }, [searchParams, setSearchParams]);
@@ -277,8 +288,24 @@ export default function SurplusPage() {
     setModalImgFailed(false);
   };
 
+  const buildAuthRedirectUrl = (authRoute) => {
+    if (!activePackage) return authRoute;
+    const returnParams = new URLSearchParams();
+    if (searchQuery) returnParams.set('lokasi', searchQuery);
+    returnParams.set('paket', activePackage.id);
+    returnParams.set('qty', String(quantity));
+    const returnTarget = `/surplus?${returnParams.toString()}`;
+    return `${authRoute}?redirect=${encodeURIComponent(returnTarget)}`;
+  };
+
   const handlePlaceOrder = () => {
     if (!activePackage || activePackage.stock <= 0) return;
+
+    // Wajibkan pengguna masuk atau daftar sebelum membeli paket surplus
+    if (!authUser) {
+      navigate(buildAuthRedirectUrl('/login'));
+      return;
+    }
 
     const safeQty = Math.min(quantity, Math.min(activePackage.stock, 4));
     const code = generatePickupCode();
@@ -1208,23 +1235,39 @@ export default function SurplusPage() {
                       </div>
                     </div>
 
-                    <div>
-                      <label
-                        htmlFor="pickup-note"
-                        className="block text-xs font-medium text-gray-600 mb-1.5"
-                      >
-                        Catatan untuk mitra (opsional)
-                      </label>
-                      <input
-                        id="pickup-note"
-                        type="text"
-                        value={customerNote}
-                        onChange={(e) => setCustomerNote(e.target.value)}
-                        disabled={activePackage.stock <= 0}
-                        placeholder="Contoh: Saya bawa tas belanja sendiri, ambil pukul 18.00"
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-emerald-900/15 bg-white text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:bg-gray-100"
-                      />
-                    </div>
+                    {authUser ? (
+                      <div>
+                        <label
+                          htmlFor="pickup-note"
+                          className="block text-xs font-medium text-gray-600 mb-1.5"
+                        >
+                          Catatan untuk mitra (opsional)
+                        </label>
+                        <input
+                          id="pickup-note"
+                          type="text"
+                          value={customerNote}
+                          onChange={(e) => setCustomerNote(e.target.value)}
+                          disabled={activePackage.stock <= 0}
+                          placeholder="Contoh: Saya bawa tas belanja sendiri, ambil pukul 18.00"
+                          className="w-full px-3.5 py-2.5 rounded-lg border border-emerald-900/15 bg-white text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:bg-gray-100"
+                        />
+                      </div>
+                    ) : (
+                      activePackage.stock > 0 && (
+                        <div
+                          role="status"
+                          className="p-3.5 rounded-xl bg-accent-soft/75 border border-amber-300/70 flex items-start gap-3 text-xs sm:text-sm text-amber-950"
+                        >
+                          <Lock className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
+                          <p className="leading-relaxed">
+                            <strong>Perlu akun untuk membeli.</strong> Silakan
+                            masuk atau daftar akun terlebih dahulu sebelum
+                            memesan paket surplus makanan ini.
+                          </p>
+                        </div>
+                      )
+                    )}
 
                     {/* Ringkasan Total & Tombol Aksi Utama */}
                     <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1254,18 +1297,50 @@ export default function SurplusPage() {
                         </div>
                       </div>
 
-                      <Button
-                        variant="primary"
-                        size="lg"
-                        disabled={activePackage.stock <= 0}
-                        onClick={handlePlaceOrder}
-                        className="sm:min-w-60"
-                      >
-                        <ShoppingBag className="w-4 h-4" />
-                        {activePackage.stock > 0
-                          ? `Pesan ${quantity} Paket Sekarang`
-                          : 'Stok Habis'}
-                      </Button>
+                      {activePackage.stock <= 0 ? (
+                        <Button
+                          variant="primary"
+                          size="lg"
+                          disabled
+                          className="sm:min-w-60"
+                        >
+                          <ShoppingBag className="w-4 h-4" />
+                          Stok Habis
+                        </Button>
+                      ) : authUser ? (
+                        <Button
+                          variant="primary"
+                          size="lg"
+                          onClick={handlePlaceOrder}
+                          className="sm:min-w-60"
+                        >
+                          <ShoppingBag className="w-4 h-4" />
+                          {`Pesan ${quantity} Paket Sekarang`}
+                        </Button>
+                      ) : (
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                          <Button
+                            variant="secondary"
+                            size="md"
+                            onClick={() =>
+                              navigate(buildAuthRedirectUrl('/register'))
+                            }
+                          >
+                            <UserPlus className="w-4 h-4" />
+                            Daftar Akun
+                          </Button>
+                          <Button
+                            variant="primary"
+                            size="md"
+                            onClick={() =>
+                              navigate(buildAuthRedirectUrl('/login'))
+                            }
+                          >
+                            <LogIn className="w-4 h-4" />
+                            Masuk untuk Membeli
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

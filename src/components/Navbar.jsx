@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Leaf, Menu, X } from 'lucide-react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Leaf, LogOut, Menu, User, X } from 'lucide-react';
 import Button from './ui/Button';
+import { clearAuthUser, useAuthUser } from '../utils/auth';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Beranda', end: true },
@@ -13,10 +14,25 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const authUser = useAuthUser();
+
+  const buildAuthPath = (basePath) => {
+    const currentPath = `${location.pathname}${location.search}`;
+    if (location.pathname === '/surplus') {
+      return `${basePath}?redirect=${encodeURIComponent(currentPath)}`;
+    }
+    return basePath;
+  };
 
   const handleNavigate = (path) => {
     setMobileMenuOpen(false);
     navigate(path);
+  };
+
+  const handleLogout = () => {
+    clearAuthUser();
+    setMobileMenuOpen(false);
   };
 
   return (
@@ -65,20 +81,39 @@ export default function Navbar() {
 
           {/* Aksi Autentikasi (Kanan - Desktop) */}
           <div className="hidden md:flex items-center gap-3">
-            <Button
-              variant="secondary"
-              size="md"
-              onClick={() => handleNavigate('/login')}
-            >
-              Masuk
-            </Button>
-            <Button
-              variant="primary"
-              size="md"
-              onClick={() => handleNavigate('/register')}
-            >
-              Daftar
-            </Button>
+            {authUser ? (
+              <>
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-soft border border-primary/20 text-xs sm:text-sm font-medium text-primary">
+                  <User className="w-4 h-4 shrink-0" />
+                  <span className="max-w-36 truncate">{authUser.name}</span>
+                </span>
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={handleLogout}
+                >
+                  <LogOut className="w-4 h-4" />
+                  Keluar
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={() => handleNavigate(buildAuthPath('/login'))}
+                >
+                  Masuk
+                </Button>
+                <Button
+                  variant="primary"
+                  size="md"
+                  onClick={() => handleNavigate(buildAuthPath('/register'))}
+                >
+                  Daftar
+                </Button>
+              </>
+            )}
           </div>
 
           {/* Tombol Menu (Mobile) */}
@@ -121,21 +156,40 @@ export default function Navbar() {
               </NavLink>
             ))}
           </nav>
-          <div className="mt-4 pt-4 border-t border-emerald-900/10 grid grid-cols-2 gap-3">
-            <Button
-              variant="secondary"
-              fullWidth
-              onClick={() => handleNavigate('/login')}
-            >
-              Masuk
-            </Button>
-            <Button
-              variant="primary"
-              fullWidth
-              onClick={() => handleNavigate('/register')}
-            >
-              Daftar
-            </Button>
+          <div className="mt-4 pt-4 border-t border-emerald-900/10">
+            {authUser ? (
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-primary-soft border border-primary/20 text-xs font-medium text-primary min-w-0">
+                  <User className="w-4 h-4 shrink-0" />
+                  <span className="truncate">{authUser.name}</span>
+                </span>
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={handleLogout}
+                >
+                  <LogOut className="w-4 h-4" />
+                  Keluar
+                </Button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-3">
+                <Button
+                  variant="secondary"
+                  fullWidth
+                  onClick={() => handleNavigate(buildAuthPath('/login'))}
+                >
+                  Masuk
+                </Button>
+                <Button
+                  variant="primary"
+                  fullWidth
+                  onClick={() => handleNavigate(buildAuthPath('/register'))}
+                >
+                  Daftar
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       )}

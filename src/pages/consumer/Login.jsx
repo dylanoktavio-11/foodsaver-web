@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import { partnerProfile, platformImpactStats } from '../../data/mockData';
+import { getSafeRedirect, setAuthUser } from '../../utils/auth';
 
 const ROLE_OPTIONS = [
   {
@@ -46,6 +47,7 @@ export default function Login() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const role = searchParams.get('role') === 'mitra' ? 'mitra' : 'konsumen';
+  const redirectPath = getSafeRedirect(searchParams.get('redirect'));
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -61,10 +63,14 @@ export default function Login() {
   const partnersStat = platformImpactStats[1];
 
   const handleRoleChange = (nextRole) => {
-    setSearchParams(
-      nextRole === 'mitra' ? { role: 'mitra' } : {},
-      { replace: true }
-    );
+    const nextParams = {};
+    if (nextRole === 'mitra') {
+      nextParams.role = 'mitra';
+    }
+    if (redirectPath) {
+      nextParams.redirect = redirectPath;
+    }
+    setSearchParams(nextParams, { replace: true });
     setResetNotice('');
   };
 
@@ -80,12 +86,33 @@ export default function Login() {
     event.preventDefault();
     setResetNotice('');
 
+    const cleanEmail = email.trim();
+    const rawName = cleanEmail.split('@')[0] || 'Pengguna';
+    const formattedName =
+      rawName.charAt(0).toUpperCase() + rawName.slice(1).replace(/[._-]+/g, ' ');
+
+    setAuthUser(
+      {
+        name: role === 'mitra' ? partnerProfile.restaurantName : formattedName,
+        email: cleanEmail,
+        role,
+      },
+      rememberMe
+    );
+
     if (role === 'mitra') {
       navigate('/mitra');
     } else {
-      navigate('/');
+      navigate(redirectPath || '/');
     }
   };
+
+  const registerLinkParams = new URLSearchParams();
+  if (role === 'mitra') registerLinkParams.set('role', 'mitra');
+  if (redirectPath) registerLinkParams.set('redirect', redirectPath);
+  const registerUrl = registerLinkParams.toString()
+    ? `/register?${registerLinkParams.toString()}`
+    : '/register';
 
   return (
     <div className="min-h-dvh grid grid-cols-1 lg:grid-cols-[minmax(380px,0.88fr)_1.12fr] bg-ivory">
@@ -196,6 +223,21 @@ export default function Login() {
               Pilih peran akunmu untuk melanjutkan ke FoodSaver.
             </p>
           </div>
+
+          {/* Banner Redirect Pembelian Surplus */}
+          {redirectPath && (
+            <div
+              role="status"
+              className="mt-4 px-3.5 py-3 rounded-xl bg-accent-soft/85 border border-amber-300/70 flex items-start gap-2.5 text-xs text-amber-950"
+            >
+              <ShoppingBag className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
+              <p className="leading-relaxed">
+                <strong>Masuk untuk melanjutkan pembelian.</strong> Silakan masuk
+                ke akun konsumenmu atau daftar akun baru terlebih dahulu sebelum
+                memesan paket surplus makanan.
+              </p>
+            </div>
+          )}
 
           {/* Toggle Peran: Konsumen | Mitra */}
           <div
@@ -376,7 +418,7 @@ export default function Login() {
             <p className="text-xs sm:text-sm text-gray-600">
               Belum punya akun?{' '}
               <Link
-                to={role === 'mitra' ? '/register?role=mitra' : '/register'}
+                to={registerUrl}
                 className="font-semibold text-primary hover:text-primary-dark hover:underline transition-colors"
               >
                 Daftar Sekarang
